@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#092b32"><title>Grand Line — One Piece Clicker Adventure</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ocean-glow"></div>
+<main class="app">
+  <header class="masthead">
+    <div class="brand"><div class="brand-icon">☠</div><div><div class="brand-kicker">A GRAND LINE ADVENTURE</div><h1>GRAND LINE</h1><div class="brand-sub">YOUR LEGEND STARTS HERE</div></div></div>
+    <div class="header-right"><div class="wanted"><span>BOUNTY</span><strong id="bounty">0</strong></div><button class="sound-toggle" id="soundToggle" aria-label="Toggle sound">♪ SOUND ON</button></div>
+  </header>
+  <section class="statusbar">
+    <div><span class="stat-label">YOUR CLICKS</span><strong id="balance">0</strong></div>
+    <div><span class="stat-label">CLICK POWER</span><strong id="clickPower">1</strong></div>
+    <div><span class="stat-label">PASSIVE / SEC</span><strong id="cps">0</strong></div>
+    <div><span class="stat-label">CREW ENCOUNTERS</span><strong id="encounters">0</strong></div>
+  </section>
+  <div class="ticker"><span>☀ &nbsp; SET SAIL FOR THE GRAND LINE &nbsp; • &nbsp; BUILD YOUR CREW &nbsp; • &nbsp; MAKE YOUR NAME A LEGEND &nbsp; ☀</span></div>
+
+  <div class="layout">
+    <section class="adventure">
+      <div class="sea-heading"><div><span class="eyebrow">THE OPEN SEA</span><h2>Make your move, Captain.</h2><p>Tap the crew emblem to gather treasure and grow your legend.</p></div><div class="weather">☀ <span>CALM SEAS</span></div></div>
+      <div class="click-scene" id="clickScene">
+        <div class="horizon"></div><div class="sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+        <div class="island island-left"></div><div class="island island-right"></div>
+        <div class="sea-lines"></div>
+        <button class="click-emblem" id="clickButton" aria-label="Earn clicks">
+          <span class="emblem-rope"></span><span class="emblem-inner"><span class="emblem-symbol" id="emblemSymbol">☠</span><span class="emblem-caption">PIRATE CREW</span></span>
+        </button>
+        <div class="tap-label">TAP TO COLLECT TREASURE <span>＋<b id="tapAmount">1</b></span></div>
+        <div id="flybyLayer" class="flyby-layer"></div><div id="particleLayer" class="particle-layer"></div>
+      </div>
+      <div class="adventure-bottom">
+        <div class="mini-card"><span>☠</span><div><small>CREW MEMBERS MET</small><b id="crewMet">0 / 60</b></div></div>
+        <div class="mini-card"><span>⚓</span><div><small>TOTAL TREASURE EARNED</small><b id="lifetime">0</b></div></div>
+        <div class="mini-card"><span>🌊</span><div><small>REBIRTHS</small><b id="rebirths">0</b></div></div>
+      </div>
+      <div class="encounter-note"><span class="pulse-dot"></span> Keep an eye on the sea — characters occasionally sail across your screen. Click them for a treasure bonus!</div>
+      <div class="lower-grid">
+        <section class="subpanel"><div class="panel-title"><span>🏆</span> ACHIEVEMENTS</div><div id="achievements"></div></section>
+        <section class="subpanel"><div class="panel-title"><span>📜</span> CAPTAIN'S QUESTS</div><div id="quests"></div></section>
+      </div>
+    </section>
+
+    <aside class="market">
+      <div class="market-head"><div><span class="eyebrow">THE SHIPYARD & BAZAAR</span><h2>Captain's Market</h2></div><span class="market-mark">⚓</span></div>
+      <div class="market-tabs"><button class="market-tab active" data-tab="upgrades">UPGRADES</button><button class="market-tab" data-tab="flags">CREW FLAGS</button><button class="market-tab" data-tab="log">LOGBOOK</button></div>
+      <div class="market-scroll" id="marketScroll"><div id="upgradeList"></div><div id="flagList" hidden></div><div id="logbook" hidden></div></div>
+      <div class="market-foot"><span>THE NEXT DEAL APPEARS WHEN YOU CAN AFFORD IT</span><span>✦</span></div>
+    </aside>
+  </div>
+
+  <footer class="footer">
+    <section class="code-panel"><div><span class="eyebrow">A MESSAGE IN A BOTTLE</span><h3>Secret code</h3><p>Find three hidden clues during your voyage and redeem their codes.</p></div><div class="code-controls"><input id="codeInput" placeholder="ENTER CODE" maxlength="24"><button id="redeemButton">REDEEM</button><small id="codeMessage">Three secrets are waiting to be discovered.</small></div></section>
+    <section class="rebirth-panel"><div><span class="eyebrow">A NEW VOYAGE</span><h3>Rebirth</h3><p>Purchase every upgrade tier at least once to restart with a permanent earning bonus.</p><div class="rebirth-progress"><span id="rebirthProgress"></span></div><small id="rebirthText">0 / 33 upgrade tiers discovered</small></div><button id="rebirthButton" disabled>NOT READY</button></section>
+  </footer>
+  <div class="toast" id="toast" aria-live="polite"></div>
+</main>
+<script src="game.js"></script>
+</body></html>
